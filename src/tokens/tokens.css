@@ -1,0 +1,125 @@
+/* ══════════════════════════════════════════════
+   VINYL ANALYTICS — Design Tokens v1.0
+   Extracted from Figma · Completed for full system
+   ══════════════════════════════════════════════ */
+
+:root {
+
+  /* ── Backgrounds ──────────────────────────── */
+  --color-bg-base:       #0a0a0f;   /* deepest background */
+  --color-bg-surface:    #0f0f14;   /* page background */
+  --color-bg-elevated:   #12121a;   /* sidebar */
+  --color-bg-card:       #1a1d27;   /* cards, panels */
+  --color-bg-overlay:    #1e2233;   /* modals, dropdowns */
+  --color-bg-input:      #12121a;   /* input fields */
+
+  /* ── Brand / Primary ──────────────────────── */
+  --color-brand:         #8b5cf6;   /* primary purple */
+  --color-brand-strong:  #7c3aed;   /* hover / pressed */
+  --color-brand-subtle:  #ad46ff;   /* light accent */
+  --color-brand-muted:   #dab2ff;   /* text on dark, tags */
+
+  /* ── Data / Semantic ──────────────────────── */
+  --color-positive:      #00bc7d;   /* profit, gain */
+  --color-positive-alt:  #00d492;   /* chart accent green */
+  --color-positive-dim:  #10b981;   /* secondary green */
+  --color-negative:      #ff2056;   /* loss, danger */
+  --color-negative-alt:  #f43f5e;   /* chart accent red */
+  --color-negative-dim:  #ff637e;   /* secondary red */
+  --color-warning:       #f59e0b;   /* caution */
+  --color-warning-alt:   #fb923c;   /* orange accent */
+  --color-info:          #00d3f3;   /* info, cyan */
+  --color-info-alt:      #06b6d4;   /* teal accent */
+  --color-teal:          #14b8a6;   /* teal data */
+
+  /* ── Text ─────────────────────────────────── */
+  --color-text-primary:  #f8fafc;   /* headings, primary */
+  --color-text-secondary:#94a3b8;   /* labels, captions */
+  --color-text-tertiary: #64748b;   /* disabled, placeholders */
+  --color-text-muted:    #45556c;   /* very subtle */
+  --color-text-inverse:  #0a0a0f;   /* text on light bg */
+
+  /* ── Border ───────────────────────────────── */
+  --color-border-subtle: #1e2233;   /* card edges */
+  --color-border-default:#2a2d3e;   /* input borders */
+  --color-border-strong: #3a3d52;   /* dividers */
+  --color-border-focus:  #8b5cf6;   /* focus ring */
+
+  /* ── Feedback ─────────────────────────────── */
+  --color-success:       #00bc7d;
+  --color-success-bg:    rgba(0, 188, 125, 0.12);
+  --color-error:         #ff2056;
+  --color-error-bg:      rgba(255, 32, 86, 0.12);
+  --color-warning-bg:    rgba(245, 158, 11, 0.12);
+  --color-info-bg:       rgba(0, 211, 243, 0.12);
+
+  /* ── Typography ───────────────────────────── */
+  --font-family:         'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:           'JetBrains Mono', 'Fira Code', monospace;
+  --font-regular:        400;
+  --font-medium:         500;
+  --font-semibold:       600;
+  --font-bold:           700;
+
+  --size-display:  30px;
+  --size-h1:       24px;
+  --size-h2:       20px;
+  --size-h3:       16px;
+  --size-h4:       14px;
+  --size-body:     14px;
+  --size-label:    12px;
+  --size-caption:  11px;
+  --size-micro:    10px;
+
+  --lh-tight:   1.2;
+  --lh-snug:    1.4;
+  --lh-base:    1.5;
+  --lh-relaxed: 1.6;
+
+  /* ── Spacing (4px base) ───────────────────── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Shape ────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:  12px;
+  --radius-full: 999px;
+
+  /* ── Shadow ───────────────────────────────── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.6);
+  --shadow-glow-brand: 0 0 16px rgba(139,92,246,0.3);
+  --shadow-glow-green: 0 0 16px rgba(0,188,125,0.3);
+
+  /* ── Motion ───────────────────────────────── */
+  --duration-fast:  100ms;
+  --duration-base:  200ms;
+  --duration-slow:  350ms;
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-enter:   cubic-bezier(0, 0, 0.2, 1);
+  --easing-exit:    cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Z-index ──────────────────────────────── */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+
+  /* ── Layout ───────────────────────────────── */
+  --sidebar-width:   160px;
+  --topbar-height:    48px;
+  --grid-gutter:      24px;
+  --grid-margin:      24px;
+}

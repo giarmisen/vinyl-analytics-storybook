@@ -1,0 +1,19 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-family); font-weight: var(--font-medium);
+  border: none; border-radius: var(--radius-md); cursor: pointer;
+  transition: background 200ms ease, opacity 200ms ease;
+  white-space: nowrap; letter-spacing: 0.01em;
+}
+.btn--sm { font-size: var(--size-label); padding: var(--space-1) var(--space-3); height: 28px; }
+.btn--md { font-size: var(--size-body);  padding: var(--space-2) var(--space-4); height: 36px; }
+.btn--lg { font-size: var(--size-h4);   padding: var(--space-3) var(--space-6); height: 44px; }
+.btn--primary { background: var(--color-brand); color: #fff; }
+.btn--primary:hover  { background: var(--color-brand-strong); }
+.btn--secondary { background: var(--color-bg-card); color: var(--color-text-primary); border: 1px solid var(--color-border-default); }
+.btn--secondary:hover { background: var(--color-bg-overlay); }
+.btn--ghost { background: transparent; color: var(--color-text-secondary); }
+.btn--ghost:hover { background: var(--color-bg-card); color: var(--color-text-primary); }
+.btn--danger { background: var(--color-error-bg); color: var(--color-negative); border: 1px solid var(--color-negative-dim, #ff637e); }
+.btn--danger:hover { background: var(--color-negative); color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
