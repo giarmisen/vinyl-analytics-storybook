@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinyl Analytics — Design System Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg-base:        #0a0a0f;
+      --color-bg-surface:     #0f0f14;
+      --color-bg-elevated:    #12121a;
+      --color-bg-card:        #1a1d27;
+      --color-bg-overlay:     #1e2233;
+      --color-brand:          #8b5cf6;
+      --color-brand-strong:   #7c3aed;
+      --color-brand-muted:    #dab2ff;
+      --color-positive:       #00bc7d;
+      --color-positive-alt:   #00d492;
+      --color-negative:       #ff2056;
+      --color-negative-dim:   #ff637e;
+      --color-warning:        #f59e0b;
+      --color-info:           #00d3f3;
+      --color-teal:           #14b8a6;
+      --color-text-primary:   #f8fafc;
+      --color-text-secondary: #94a3b8;
+      --color-text-tertiary:  #64748b;
+      --color-border-subtle:  #1e2233;
+      --color-border-default: #2a2d3e;
+      --color-border-focus:   #8b5cf6;
+      --color-error:          #ff2056;
+      --color-error-bg:       rgba(255,32,86,0.12);
+      --color-success-bg:     rgba(0,188,125,0.12);
+      --color-warning-bg:     rgba(245,158,11,0.12);
+      --color-info-bg:        rgba(0,211,243,0.12);
+      --font-family: 'Inter', system-ui, sans-serif;
+      --font-mono:   'JetBrains Mono', monospace;
+      --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-full: 999px;
+    }
+
+    body { font-family: var(--font-family); background: var(--color-bg-base); color: var(--color-text-primary); min-height: 100vh; display: flex; flex-direction: column; font-size: 14px; }
+
+    /* ── Header ── */
+    .header { height: 52px; background: var(--color-bg-elevated); border-bottom: 1px solid var(--color-border-subtle); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; position: sticky; top: 0; z-index: 10; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 28px; height: 28px; background: var(--color-brand); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; transition: background 0.3s; flex-shrink: 0; }
+    .header-title { font-size: 14px; font-weight: 600; }
+    .header-sep { width: 1px; height: 16px; background: var(--color-border-default); }
+    .header-sub { font-size: 12px; color: var(--color-text-tertiary); }
+    .sb-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); text-decoration: none; padding: 5px 10px; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); transition: all 0.15s; }
+    .sb-link:hover { color: var(--color-text-primary); border-color: var(--color-brand); }
+    .sb-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4785; }
+
+    /* ── Controls bar ── */
+    .controls { background: var(--color-bg-elevated); border-bottom: 1px solid var(--color-border-subtle); padding: 10px 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .ctrl-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-label { font-size: 10px; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; }
+    .swatch { width: 18px; height: 18px; border-radius: 4px; border: 2px solid transparent; cursor: pointer; transition: all 0.15s; }
+    .swatch.active { border-color: #fff; transform: scale(1.2); }
+    .swatch:hover:not(.active) { transform: scale(1.1); }
+    .ctrl-sep { width: 1px; height: 18px; background: var(--color-border-default); }
+    .comp-tab { padding: 4px 12px; border-radius: var(--radius-md); font-size: 12px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--color-text-secondary); font-family: var(--font-family); transition: all 0.15s; }
+    .comp-tab:hover { color: var(--color-text-primary); }
+    .comp-tab.active { background: var(--color-bg-card); color: var(--color-text-primary); }
+
+    /* ── Canvas ── */
+    .canvas { flex: 1; overflow-y: auto; padding: 32px 28px; background: var(--color-bg-surface); }
+    .canvas-inner { max-width: 860px; }
+    .comp-section { display: none; }
+    .comp-section.visible { display: block; animation: fadeIn 0.15s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; } }
+
+    .s-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .s-desc  { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 28px; line-height: 1.5; }
+    .g-label { font-size: 10px; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+    .group   { margin-bottom: 28px; }
+    .row     { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .col     { display: flex; flex-direction: column; gap: 10px; }
+    .hr      { height: 1px; background: var(--color-border-subtle); margin: 24px 0; }
+
+    /* ── State label chip ── */
+    .state-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .state-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-tertiary); }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-family); font-weight: 500; border: none; border-radius: var(--radius-md); cursor: pointer; transition: background 0.15s, opacity 0.15s, transform 0.1s; white-space: nowrap; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn--sm { font-size: 12px; padding: 4px 12px; height: 28px; }
+    .btn--md { font-size: 14px; padding: 8px 16px; height: 36px; }
+    .btn--lg { font-size: 14px; padding: 12px 24px; height: 44px; }
+    .btn--primary   { background: var(--color-brand); color: #fff; }
+    .btn--primary:hover:not(:disabled)   { background: var(--color-brand-strong); }
+    .btn--secondary { background: var(--color-bg-card); color: var(--color-text-primary); border: 1px solid var(--color-border-default); }
+    .btn--secondary:hover:not(:disabled) { background: var(--color-bg-overlay); }
+    .btn--ghost     { background: transparent; color: var(--color-text-secondary); }
+    .btn--ghost:hover:not(:disabled)     { background: var(--color-bg-card); color: var(--color-text-primary); }
+    .btn--danger    { background: var(--color-error-bg); color: var(--color-negative); border: 1px solid var(--color-negative-dim); }
+    .btn--danger:hover:not(:disabled)    { background: var(--color-negative); color: #fff; }
+    .btn:disabled   { opacity: 0.4; cursor: not-allowed; }
+    .spinner { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff; animation: spin 0.6s linear infinite; display: inline-block; flex-shrink: 0; }
+    .btn--secondary .spinner, .btn--ghost .spinner { border: 2px solid rgba(148,163,184,0.25); border-top-color: #94a3b8; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Badges ── */
+    .badge { display: inline-flex; align-items: center; border-radius: var(--radius-full); font-family: var(--font-family); font-weight: 500; white-space: nowrap; border: 1px solid; }
+    .badge--md { font-size: 12px; padding: 3px 10px; }
+    .badge--sm { font-size: 10px; padding: 2px 6px; }
+    .badge--positive { background: rgba(0,188,125,0.12);  color: #00bc7d; border-color: #00d492; }
+    .badge--negative { background: rgba(255,32,86,0.12);  color: #ff2056; border-color: #ff637e; }
+    .badge--warning  { background: rgba(245,158,11,0.12); color: #f59e0b; border-color: #f59e0b; }
+    .badge--info     { background: rgba(0,211,243,0.12);  color: #00d3f3; border-color: #00d3f3; }
+    .badge--brand    { background: rgba(139,92,246,0.15); color: var(--color-brand-muted); border-color: var(--color-brand); }
+    .badge--neutral  { background: #1e2233; color: #94a3b8; border-color: #2a2d3e; }
+
+    /* ── StatCards ── */
+    .sc-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .sc { background: var(--color-bg-card); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); padding: 16px 20px; min-width: 150px; flex: 1; position: relative; overflow: hidden; }
+    .sc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+    .sc--green::before  { background: var(--color-positive); }
+    .sc--teal::before   { background: var(--color-teal); }
+    .sc--orange::before { background: var(--color-warning); }
+    .sc--brand::before  { background: var(--color-brand); }
+    .sc-label { font-size: 10px; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .sc-value { font-size: 28px; font-weight: 700; line-height: 1.1; margin-bottom: 6px; }
+    .sc-skel  { height: 28px; background: var(--color-bg-overlay); border-radius: 4px; margin-bottom: 6px; animation: pulse 1.4s ease-in-out infinite; }
+    .sc-trend { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; border-radius: var(--radius-full); padding: 2px 8px; }
+    .t--pos   { color: #00bc7d; background: rgba(0,188,125,0.12); }
+    .t--neg   { color: #ff2056; background: rgba(255,32,86,0.12); }
+    .sc-sub   { font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* ── Alerts ── */
+    .alert { display: flex; gap: 12px; border-radius: var(--radius-lg); padding: 12px 16px; border: 1px solid; max-width: 520px; }
+    .alert--success { background: var(--color-success-bg); border-color: #00d492; }
+    .alert--error   { background: var(--color-error-bg);   border-color: #ff637e; }
+    .alert--warning { background: var(--color-warning-bg); border-color: #f59e0b; }
+    .alert--info    { background: var(--color-info-bg);    border-color: #00d3f3; }
+    .a-icon { font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+    .alert--success .a-icon { color: #00bc7d; }
+    .alert--error   .a-icon { color: #ff2056; }
+    .alert--warning .a-icon { color: #f59e0b; }
+    .alert--info    .a-icon { color: #00d3f3; }
+    .a-title   { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+    .a-message { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ── Inputs ── */
+    .inp-wrap  { display: flex; flex-direction: column; gap: 4px; }
+    .inp-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); }
+    .inp-label.dim { color: var(--color-text-tertiary); }
+    .inp-field { font-family: var(--font-family); font-size: 14px; color: var(--color-text-primary); background: #12121a; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 8px 12px; height: 36px; outline: none; width: 100%; transition: border-color 0.15s, box-shadow 0.15s; }
+    .inp-field:focus   { border-color: var(--color-border-focus); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+    .inp-field.is-err  { border-color: var(--color-error); }
+    .inp-field:disabled { opacity: 0.5; cursor: not-allowed; }
+    .inp-err-msg { font-size: 11px; color: var(--color-error); }
+
+    /* ── States grid layout ── */
+    .states-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .state-box { background: var(--color-bg-card); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); padding: 16px 20px; }
+    .state-box-label { font-size: 10px; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+    .state-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .dot-default  { background: var(--color-text-tertiary); }
+    .dot-loading  { background: var(--color-warning); }
+    .dot-error    { background: var(--color-negative); }
+    .dot-disabled { background: #45556c; }
+    .dot-focus    { background: var(--color-brand); }
+
+    /* ── Table ── */
+    .tbl-wrap { background: var(--color-bg-card); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); overflow: hidden; }
+    .tbl { width: 100%; border-collapse: collapse; }
+    .tbl th { font-size: 10px; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--color-border-subtle); background: var(--color-bg-elevated); }
+    .tbl td { padding: 10px 14px; border-bottom: 1px solid var(--color-border-subtle); font-size: 13px; }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr:hover td { background: var(--color-bg-overlay); }
+    .cell-artist { font-weight: 500; color: var(--color-text-primary); }
+    .cell-dim    { color: var(--color-text-secondary); }
+    .cell-mono   { color: var(--color-text-tertiary); font-family: var(--font-mono); font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo" id="logo">V</div>
+      <span class="header-title">Vinyl Analytics</span>
+      <div class="header-sep"></div>
+      <span class="header-sub">Design System Playground</span>
+    </div>
+    <a href="https://69ba9507428e6d32c9bfbf04-newuftkruf.chromatic.com/" target="_blank" class="sb-link">
+      <span class="sb-dot"></span> Storybook
+    </a>
+  </header>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Brand</span>
+      <div class="swatch active" data-c="#8b5cf6" data-s="#7c3aed" style="background:#8b5cf6" title="Violet"></div>
+      <div class="swatch"        data-c="#6366f1" data-s="#4f46e5" style="background:#6366f1" title="Indigo"></div>
+      <div class="swatch"        data-c="#06b6d4" data-s="#0891b2" style="background:#06b6d4" title="Cyan"></div>
+      <div class="swatch"        data-c="#10b981" data-s="#059669" style="background:#10b981" title="Emerald"></div>
+      <div class="swatch"        data-c="#f43f5e" data-s="#e11d48" style="background:#f43f5e" title="Rose"></div>
+    </div>
+    <div class="ctrl-sep"></div>
+    <div class="ctrl-group">
+      <button class="comp-tab active" data-comp="button">Button</button>
+      <button class="comp-tab" data-comp="badge">Badge</button>
+      <button class="comp-tab" data-comp="statcard">StatCard</button>
+      <button class="comp-tab" data-comp="alert">Alert</button>
+      <button class="comp-tab" data-comp="input">Input</button>
+      <button class="comp-tab" data-comp="table">Table</button>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <div class="canvas-inner">
+
+      <!-- BUTTON -->
+      <div class="comp-section visible" id="section-button">
+        <div class="s-title">Button</div>
+        <div class="s-desc">Primary action element. Initiates actions, submits data, or triggers navigation.</div>
+
+        <div class="group">
+          <div class="g-label">Variants</div>
+          <div class="row">
+            <button class="btn btn--primary btn--md">Import Record</button>
+            <button class="btn btn--secondary btn--md">Use Sample Data</button>
+            <button class="btn btn--ghost btn--md">Cancel</button>
+            <button class="btn btn--danger btn--md">Delete</button>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="group">
+          <div class="g-label">States</div>
+          <div class="states-grid">
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-default"></span> Default</div>
+              <div class="row">
+                <button class="btn btn--primary btn--md">Import Record</button>
+                <button class="btn btn--secondary btn--md">Cancel</button>
+              </div>
+            </div>
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-loading"></span> Loading</div>
+              <div class="row">
+                <button class="btn btn--primary btn--md"><span class="spinner"></span> Importing…</button>
+                <button class="btn btn--secondary btn--md"><span class="spinner" style="border:2px solid rgba(148,163,184,0.25);border-top-color:#94a3b8"></span> Loading</button>
+              </div>
+            </div>
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-disabled"></span> Disabled</div>
+              <div class="row">
+                <button class="btn btn--primary btn--md" disabled>Import Record</button>
+                <button class="btn btn--secondary btn--md" disabled>Cancel</button>
+              </div>
+            </div>
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-error"></span> Danger</div>
+              <div class="row">
+                <button class="btn btn--danger btn--md">Delete Record</button>
+                <button class="btn btn--danger btn--md" disabled>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="group">
+          <div class="g-label">Sizes</div>
+          <div class="row">
+            <button class="btn btn--primary btn--sm">Small</button>
+            <button class="btn btn--primary btn--md">Medium</button>
+            <button class="btn btn--primary btn--lg">Large</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BADGE -->
+      <div class="comp-section" id="section-badge">
+        <div class="s-title">Badge</div>
+        <div class="s-desc">Status, category, or value at a glance. Used for profit/loss percentages, record condition grades, and filter tags.</div>
+
+        <div class="group">
+          <div class="g-label">Semantic variants</div>
+          <div class="row">
+            <span class="badge badge--positive badge--md">+155%</span>
+            <span class="badge badge--negative badge--md">-80%</span>
+            <span class="badge badge--warning badge--md">POOR</span>
+            <span class="badge badge--info badge--md">VG+</span>
+            <span class="badge badge--brand badge--md">Tracked</span>
+            <span class="badge badge--neutral badge--md">NM</span>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="group">
+          <div class="g-label">Record conditions — best to worst</div>
+          <div class="row">
+            <span class="badge badge--positive badge--md">NM</span>
+            <span class="badge badge--info badge--md">VG+</span>
+            <span class="badge badge--neutral badge--md">VG</span>
+            <span class="badge badge--warning badge--md">G+</span>
+            <span class="badge badge--negative badge--md">POOR</span>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="group">
+          <div class="g-label">Sizes</div>
+          <div class="row">
+            <span class="badge badge--positive badge--sm">+155% sm</span>
+            <span class="badge badge--positive badge--md">+155% md</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATCARD -->
+      <div class="comp-section" id="section-statcard">
+        <div class="s-title">StatCard</div>
+        <div class="s-desc">Dashboard KPI card. Primary metric with optional trend indicator.</div>
+
+        <div class="group">
+          <div class="g-label">Default — dashboard row</div>
+          <div class="sc-row">
+            <div class="sc sc--green">
+              <div class="sc-label">Total Collection Value</div>
+              <div class="sc-value">950 €</div>
+              <div class="sc-trend t--pos">↑ 144.4% vs. purchase</div>
+            </div>
+            <div class="sc sc--teal">
+              <div class="sc-label">Invested</div>
+              <div class="sc-value">389 €</div>
+              <div class="sc-sub">total purchase price</div>
+            </div>
+            <div class="sc sc--orange">
+              <div class="sc-label">Profit / Loss</div>
+              <div class="sc-value">+562 €</div>
+              <div class="sc-trend t--pos">↑ profit</div>
+            </div>
+            <div class="sc sc--brand">
+              <div class="sc-label">Average Revaluation</div>
+              <div class="sc-value">+31.5%</div>
+              <div class="sc-trend t--pos">↑ avg. collection</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="group">
+          <div class="g-label">Loading — skeleton state</div>
+          <div class="sc-row">
+            <div class="sc sc--green" style="opacity:0.6">
+              <div class="sc-label">Total Collection Value</div>
+              <div class="sc-skel"></div>
+              <div class="sc-skel" style="width:60%;height:16px"></div>
+            </div>
+            <div class="sc sc--teal" style="opacity:0.6">
+              <div class="sc-label">Invested</div>
+              <div class="sc-skel"></div>
+              <div class="sc-skel" style="width:50%;height:14px"></div>
+            </div>
+            <div class="sc sc--orange" style="opacity:0.6">
+              <div class="sc-label">Profit / Loss</div>
+              <div class="sc-skel"></div>
+              <div class="sc-skel" style="width:55%;height:16px"></div>
+            </div>
+            <div class="sc sc--brand" style="opacity:0.6">
+              <div class="sc-label">Average Revaluation</div>
+              <div class="sc-skel"></div>
+              <div class="sc-skel" style="width:55%;height:16px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERT -->
+      <div class="comp-section" id="section-alert">
+        <div class="s-title">Alert</div>
+        <div class="s-desc">Feedback for import results, API errors, and system status. Semantic colors consistent with Badge and StatCard.</div>
+
+        <div class="group">
+          <div class="col">
+            <div class="alert alert--success"><span class="a-icon">✓</span><div><div class="a-title">Import successful</div><div class="a-message">1 record imported from Discogs.</div></div></div>
+            <div class="alert alert--error"><span class="a-icon">✕</span><div><div class="a-title">Connection failed</div><div class="a-message">Could not reach the Discogs API. Check your connection and try again.</div></div></div>
+            <div class="alert alert--warning"><span class="a-icon">⚠</span><div><div class="a-title">Duplicate detected</div><div class="a-message">This record already exists in your collection.</div></div></div>
+            <div class="alert alert--info"><span class="a-icon">ℹ</span><div><div class="a-message">Chrome Extension — coming soon. Import records directly from Discogs while browsing.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="comp-section" id="section-input">
+        <div class="s-title">Input</div>
+        <div class="s-desc">Text input. Used in Import (Discogs URL, price, date) and Collection search.</div>
+
+        <div class="group" style="max-width:460px">
+          <div class="states-grid" style="grid-template-columns:1fr 1fr">
+
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-default"></span> Default</div>
+              <div class="inp-wrap">
+                <label class="inp-label">Discogs Link</label>
+                <input class="inp-field" placeholder="https://www.discogs.com/release/..." />
+              </div>
+            </div>
+
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-focus"></span> Focus</div>
+              <div class="inp-wrap">
+                <label class="inp-label">Price (€)</label>
+                <input class="inp-field" value="41.25" type="number" id="focus-input" style="border-color:var(--color-border-focus);box-shadow:0 0 0 3px rgba(139,92,246,0.15)" />
+              </div>
+            </div>
+
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-error"></span> Error</div>
+              <div class="inp-wrap">
+                <label class="inp-label">Discogs Link</label>
+                <input class="inp-field is-err" value="not-a-url" />
+                <span class="inp-err-msg">Invalid Discogs URL</span>
+              </div>
+            </div>
+
+            <div class="state-box">
+              <div class="state-box-label"><span class="state-dot dot-disabled"></span> Disabled</div>
+              <div class="inp-wrap">
+                <label class="inp-label dim">Purchase Date</label>
+                <input class="inp-field" value="13/07/2024" disabled />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="group" style="max-width:460px">
+          <div class="g-label">Import row — in context</div>
+          <div style="display:flex;gap:12px;align-items:flex-end">
+            <div class="inp-wrap" style="flex:3"><label class="inp-label">Discogs Link</label><input class="inp-field" placeholder="https://www.discogs.com/release/..." /></div>
+            <div class="inp-wrap" style="flex:1"><label class="inp-label">Price (€)</label><input class="inp-field" placeholder="0.00" type="number" /></div>
+            <div class="inp-wrap" style="flex:1"><label class="inp-label">Date</label><input class="inp-field" type="date" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="comp-section" id="section-table">
+        <div class="s-title">Table</div>
+        <div class="s-desc">Collection table. Row-based display with inline badges for condition and P/L data.</div>
+        <div class="group">
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>Artist</th><th>Album</th><th>Year</th><th>Genre</th><th>Format</th><th>Condition</th><th>P/L</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="cell-artist">Chappell Roan</td><td class="cell-dim">The Rise And Fall Of A Midwest Princess</td><td class="cell-mono">2023</td><td class="cell-dim">Pop</td><td><span class="badge badge--neutral badge--sm">LP</span></td><td><span class="badge badge--positive badge--sm">NM</span></td><td><span class="badge badge--positive badge--sm">+144%</span></td></tr>
+                <tr><td class="cell-artist">Charli XCX</td><td class="cell-dim">Brat</td><td class="cell-mono">2024</td><td class="cell-dim">Future Pop</td><td><span class="badge badge--neutral badge--sm">LP</span></td><td><span class="badge badge--info badge--sm">VG+</span></td><td><span class="badge badge--positive badge--sm">+80%</span></td></tr>
+                <tr><td class="cell-artist">Deep Purple</td><td class="cell-dim">In Rock</td><td class="cell-mono">1971</td><td class="cell-dim">Hard Rock</td><td><span class="badge badge--neutral badge--sm">LP</span></td><td><span class="badge badge--warning badge--sm">G+</span></td><td><span class="badge badge--negative badge--sm">-12%</span></td></tr>
+                <tr><td class="cell-artist">Christina Rosenvinge</td><td class="cell-dim">Los Versos Sáficos</td><td class="cell-mono">2024</td><td class="cell-dim">Indie Pop</td><td><span class="badge badge--neutral badge--sm">LP</span></td><td><span class="badge badge--positive badge--sm">NM</span></td><td><span class="badge badge--positive badge--sm">+636%</span></td></tr>
+                <tr><td class="cell-artist">¡Pelea!</td><td class="cell-dim">¡Pelea!</td><td class="cell-mono">2010</td><td class="cell-dim">Rock</td><td><span class="badge badge--neutral badge--sm">EP</span></td><td><span class="badge badge--neutral badge--sm">VG</span></td><td><span class="badge badge--negative badge--sm">-5%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Brand color
+    document.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+        sw.classList.add('active');
+        document.documentElement.style.setProperty('--color-brand',        sw.dataset.c);
+        document.documentElement.style.setProperty('--color-brand-strong', sw.dataset.s);
+        document.documentElement.style.setProperty('--color-border-focus', sw.dataset.c);
+        document.getElementById('logo').style.background = sw.dataset.c;
+      });
+    });
+
+    // Component tabs
+    document.querySelectorAll('.comp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.comp-tab').forEach(x => x.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.comp-section').forEach(s => s.classList.remove('visible'));
+        document.getElementById('section-' + tab.dataset.comp).classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>
